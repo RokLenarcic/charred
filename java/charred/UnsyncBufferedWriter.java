@@ -201,7 +201,12 @@ public final class UnsyncBufferedWriter extends Writer {
       v = -v;
     }
     int idx = p + longStringSize(v);
+    writeDigits(b, idx, v);
     pos = idx;
+  }
+
+  // Writes the digits of a non-negative number backwards from the exclusive end.
+  static void writeDigits(char[] b, int idx, long v) {
     while (v >= 100L) {
       final long q = v / 100L;
       final int r = (int)(v - q * 100L);
